@@ -1,0 +1,6 @@
+# Keep camera originals on the local machine; the generated WebP album is the web asset.
+**/.DS_Store
+img/photos/*.[jJ][pP][gG]
+img/photos/*.[jJ][pP][eE][gG]
+img/photos/generated/.build-cache.json
+__pycache__/
