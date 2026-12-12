@@ -21,7 +21,7 @@ https://templatemo.com/tm-518-sentra
         <link rel="stylesheet" href="css/fontAwesome.css">
         <link rel="stylesheet" href="css/light-box.css">
         <link rel="stylesheet" href="css/owl-carousel.css">
-        <link rel="stylesheet" href="css/templatemo-style.css?v=20261212-email-address">
+        <link rel="stylesheet" href="css/templatemo-style.css?v=20261212-mobile-nav-redesign">
 
         <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700,800" rel="stylesheet">
 
@@ -33,23 +33,25 @@ https://templatemo.com/tm-518-sentra
 
 
         <header class="nav-down responsive-nav hidden-lg hidden-md">
-            <button type="button" id="nav-toggle" class="navbar-toggle" data-toggle="collapse" data-target="#main-nav">
+            <a class="mobile-nav-brand" href="#top"><i class="fa fa-sun-o" aria-hidden="true"></i><span>frontsea<em>_</em></span></a>
+            <button type="button" id="nav-toggle" class="navbar-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Open navigation">
                 <span class="sr-only">Toggle navigation</span>
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
             </button>
-            <!--/.navbar-header-->
-            <div id="main-nav" class="collapse navbar-collapse">
+            <div id="main-nav" class="mobile-nav-panel" aria-hidden="true">
+                <p class="mobile-nav-eyebrow"><i class="fa fa-compass" aria-hidden="true"></i> SAIL THROUGH THE SITE</p>
                 <nav>
                     <ul class="nav navbar-nav">
-                        <li><a href="#top">Home</a></li>
-                        <li><a href="about.html">About</a></li>
-                        <li><a href="#projects">Projects</a></li>
-                        <li><a href="#video">Photos</a></li>
-                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#top"><i class="fa fa-home" aria-hidden="true"></i><span>Home</span><b aria-hidden="true">↗</b></a></li>
+                        <li><a href="about.html"><i class="fa fa-compass" aria-hidden="true"></i><span>About</span><b aria-hidden="true">↗</b></a></li>
+                        <li><a href="#projects"><i class="fa fa-flask" aria-hidden="true"></i><span>Research</span><b aria-hidden="true">↗</b></a></li>
+                        <li><a href="#video"><i class="fa fa-camera-retro" aria-hidden="true"></i><span>Photography</span><b aria-hidden="true">↗</b></a></li>
+                        <li><a href="#contact"><i class="fa fa-paper-plane-o" aria-hidden="true"></i><span>Contact</span><b aria-hidden="true">↗</b></a></li>
                     </ul>
                 </nav>
+                <p class="mobile-nav-footer">Follow the tide to wherever you like.</p>
             </div>
         </header>
 
@@ -91,6 +93,7 @@ https://templatemo.com/tm-518-sentra
                     </li>
                 </ul>
             </nav>
+            <p class="sidebar-lyric"><i>流水像清的没带半颗沙</i></p>
         </div>
 
         <div class="page-content">
@@ -167,6 +170,31 @@ https://templatemo.com/tm-518-sentra
                         </a>
                     </div>
 
+                    <section class="pixel-photo-game" data-pixel-game aria-labelledby="photo-game-title">
+                        <div class="pixel-preview-panel">
+                            <p class="pixel-game-label"><i class="fa fa-camera-retro" aria-hidden="true"></i> PIXEL PHOTO LAB</p>
+                            <h2 id="photo-game-title">Frame the day</h2>
+                            <div class="pixel-preview-frame">
+                                <canvas class="pixel-preview-canvas" data-photo-preview width="300" height="180" aria-label="Captured view through the camera lens"></canvas>
+                                <span class="pixel-preview-stamp" data-photo-stamp>NO CAPTURE</span>
+                            </div>
+                                <p class="pixel-game-status" data-camera-status role="status" aria-live="polite">The preview shows the camera's view. Move, frame, and shoot.</p>
+                        </div>
+                        <div class="pixel-camera-panel">
+                            <div class="pixel-stage-frame">
+                                <canvas class="pixel-scene-canvas" data-photo-scene width="640" height="384" aria-label="Pixel beach scene with a photographer and viewfinder frame"></canvas>
+                            </div>
+                            <div class="pixel-controls">
+                                <label class="pixel-control"><span><i class="fa fa-arrows-h" aria-hidden="true"></i> Position</span><input type="range" data-camera-position min="0" max="100" value="42"><output data-position-value>42</output></label>
+                                <label class="pixel-control"><span><i class="fa fa-search-plus" aria-hidden="true"></i> Focal length</span><input type="range" data-camera-zoom min="24" max="85" value="50"><output data-zoom-value>50mm</output></label>
+                            </div>
+                            <div class="pixel-game-actions">
+                                <button type="button" class="pixel-shutter" data-camera-shutter><i class="fa fa-camera" aria-hidden="true"></i> Take photo</button>
+                                <button type="button" class="pixel-building" data-building-random><i class="fa fa-random" aria-hidden="true"></i> Change building</button>
+                            </div>
+                        </div>
+                    </section>
+
                 </div>
             </section>
             <section id="projects" class="content-section publications-section">
@@ -174,13 +202,14 @@ https://templatemo.com/tm-518-sentra
                     <h1>Publications</h1>
                 </div>
                 <div class="section-content">
+                    <p class="publication-note">✉ Corresponding author</p>
                     <div class="publication-list">
                         <article class="publication-row">
                             <div class="publication-thumb"><img src="img/memtailor-overview.jpg" alt="MemTailor framework overview showing shared backbone, expert heads, hierarchical memory, and test-time fusion"></div>
                             <div class="publication-info">
                                 <h2 class="publication-title">MemTailor: Hierarchical Memory-Augmented Multi-Expert Learning for Long-Tailed Recognition</h2>
                                 <p class="publication-venue">NeurIPS 2026</p>
-                                <p class="publication-authors"><strong>Yuyang Sun</strong>, Senyang Su, Xiaotian Wang, et al.</p>
+                                <p class="publication-authors"><strong>Yuyang Sun</strong>, Senyang Su, Xiaotian Wang, Pengkun Wang<sup class="corresponding-author" title="Corresponding author" aria-label="Corresponding author">✉</sup>, Yang Wang<sup class="corresponding-author" title="Corresponding author" aria-label="Corresponding author">✉</sup></p>
                             </div>
                         </article>
                         <article class="publication-row">
@@ -188,7 +217,7 @@ https://templatemo.com/tm-518-sentra
                             <div class="publication-info">
                                 <h2 class="publication-title">WRitEer: A Multi-Objective, Preference-Driven Multi-Agent Framework for Human-Like Advanced Text Generation</h2>
                                 <p class="publication-venue">AAAI 2026</p>
-                                <p class="publication-authors">Junchuan Yu, <strong>Yuyang Sun</strong></p>
+                                <p class="publication-authors">Junchuan Yu, <strong>Yuyang Sun</strong><sup class="corresponding-author" title="Corresponding author" aria-label="Corresponding author">✉</sup></p>
                             </div>
                         </article>
                     </div>
@@ -202,7 +231,7 @@ https://templatemo.com/tm-518-sentra
                             <div class="publication-info">
                                 <h2 class="publication-title">Delayed but Bounded: Long-Tail Reasoning Horizons in Diffusion Language Models</h2>
                                 <p class="publication-venue">Preprint</p>
-                                <p class="publication-authors"><strong>Yuyang Sun</strong>, Pingxing Wang, Jiachang Zhan</p>
+                                <p class="publication-authors"><strong>Yuyang Sun</strong><sup class="corresponding-author" title="Corresponding author" aria-label="Corresponding author">✉</sup>, Pingxing Wang, Jiachang Zhan</p>
                             </div>
                         </article>
                         <article class="publication-row">
@@ -210,7 +239,7 @@ https://templatemo.com/tm-518-sentra
                             <div class="publication-info">
                                 <h2 class="publication-title">scUniFlow: A Unified Flow Matching Framework for Sparse Omics Enhancement</h2>
                                 <p class="publication-venue">Preprint</p>
-                                <p class="publication-authors"><strong>Yuyang Sun</strong>, Yimin Fan, Jiaming Ma, et al.</p>
+                                <p class="publication-authors"><strong>Yuyang Sun</strong>, Yimin Fan, Jiaming Ma, Jiachang Zhan, Pingxing Wang, Zhe Zhao, Yu Li<sup class="corresponding-author" title="Corresponding author" aria-label="Corresponding author">✉</sup>, Lei Li<sup class="corresponding-author" title="Corresponding author" aria-label="Corresponding author">✉</sup></p>
                             </div>
                         </article>
                         <article class="publication-row">
@@ -218,7 +247,7 @@ https://templatemo.com/tm-518-sentra
                             <div class="publication-info">
                                 <h2 class="publication-title">Learning Single-Cell Developmental Dynamics with Target-State Flow Matching</h2>
                                 <p class="publication-venue">Preprint</p>
-                                <p class="publication-authors"><strong>Yuyang Sun</strong>, Jiaming Ma, Jiachang Zhan, et al.</p>
+                                <p class="publication-authors"><strong>Yuyang Sun</strong>, Jiaming Ma, Jiachang Zhan, Pingxing Wang, Zhe Zhao, Yu Li, Yimin Fan<sup class="corresponding-author" title="Corresponding author" aria-label="Corresponding author">✉</sup>, Lei Li<sup class="corresponding-author" title="Corresponding author" aria-label="Corresponding author">✉</sup></p>
                             </div>
                         </article>
                         <article class="publication-row">
@@ -228,7 +257,7 @@ https://templatemo.com/tm-518-sentra
                             <div class="publication-info">
                                 <h2 class="publication-title">ArtisanEvo: Autonomous Evolutionary Inference for Semantic-Constrained Text-to-Image Generation</h2>
                                 <p class="publication-venue">Preprint</p>
-                                <p class="publication-authors"><strong>Yuyang Sun</strong>, Zhe Cheng, Shihao Xie, et al.</p>
+                                <p class="publication-authors"><strong>Yuyang Sun</strong>, Zhe Cheng, Shihao Xie, Xiaotian Wang, Junchuan Yu, Junyu Gao, Yang Wang, Pengkun Wang<sup class="corresponding-author" title="Corresponding author" aria-label="Corresponding author">✉</sup>, Zhiyuan Zhao<sup class="corresponding-author" title="Corresponding author" aria-label="Corresponding author">✉</sup></p>
                             </div>
                         </article>
                     </div>
@@ -790,11 +819,6 @@ https://templatemo.com/tm-518-sentra
                     </div>
                 </div>
             </section>
-            <section class="footer">
-                <p>frontsea_ & YUYANG SUN @
-
-                frontsea040320@gmail.com</p>
-            </section>
         </div>
 
     <dialog id="wechat-dialog" class="wechat-dialog" aria-labelledby="wechat-title" aria-describedby="wechat-description">
@@ -840,7 +864,7 @@ https://templatemo.com/tm-518-sentra
     <script src="js/vendor/bootstrap.min.js"></script>
 
     <script src="js/plugins.js"></script>
-    <script src="js/main.js?v=20261212-email-address"></script>
+    <script src="js/main.js?v=20261212-mobile-nav-redesign"></script>
 
     <script>
         // Hide Header on on scroll down

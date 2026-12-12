@@ -106,6 +106,230 @@ jQuery(document).ready(function($) {
             });
         }
 
+        var sceneCanvas = document.querySelector('[data-photo-scene]');
+        var previewCanvas = document.querySelector('[data-photo-preview]');
+        var cameraStatus = document.querySelector('[data-camera-status]');
+        var cameraStamp = document.querySelector('[data-photo-stamp]');
+        var positionInput = document.querySelector('[data-camera-position]');
+        var zoomInput = document.querySelector('[data-camera-zoom]');
+        var positionValue = document.querySelector('[data-position-value]');
+        var zoomValue = document.querySelector('[data-zoom-value]');
+        var shutterButton = document.querySelector('[data-camera-shutter]');
+        var buildingButton = document.querySelector('[data-building-random]');
+        var gameRoot = document.querySelector('[data-pixel-game]');
+
+        if (sceneCanvas && previewCanvas && positionInput && zoomInput) {
+            var sceneContext = sceneCanvas.getContext('2d');
+            var previewContext = previewCanvas.getContext('2d');
+            var worldWidth = 640;
+            var worldHeight = 384;
+            var buildingTypes = ['lighthouse', 'beach-house', 'museum', 'observatory'];
+            var buildingType = buildingTypes[0];
+            var cameraState = { position: 42, focal: 50 };
+
+            function pixelRect(context, x, y, width, height, color) {
+                context.fillStyle = color;
+                context.fillRect(Math.round(x), Math.round(y), Math.round(width), Math.round(height));
+            }
+
+            function drawBuilding(context, x, type) {
+                var dark = '#193a52';
+                var shadow = '#315a68';
+                var wall = type === 'museum' ? '#f2bd72' : type === 'observatory' ? '#d98d68' : '#f3d18c';
+                if (type === 'lighthouse') {
+                    pixelRect(context, x + 20, 86, 27, 108, '#f5f0d2');
+                    pixelRect(context, x + 26, 86, 21, 108, '#ead7ad');
+                    pixelRect(context, x + 13, 82, 42, 8, dark);
+                    pixelRect(context, x + 24, 57, 19, 26, '#db8167');
+                    pixelRect(context, x + 20, 53, 27, 7, dark);
+                    pixelRect(context, x + 27, 44, 12, 10, '#f4c65f');
+                    pixelRect(context, x + 6, 190, 56, 7, dark);
+                    pixelRect(context, x + 14, 103, 10, 9, '#8db9c5');
+                    pixelRect(context, x + 35, 132, 9, 9, '#8db9c5');
+                } else if (type === 'beach-house') {
+                    pixelRect(context, x, 126, 100, 70, wall);
+                    pixelRect(context, x + 53, 126, 47, 70, '#e6b56c');
+                    pixelRect(context, x - 8, 119, 116, 10, dark);
+                    pixelRect(context, x + 24, 91, 52, 29, '#db8167');
+                    pixelRect(context, x + 18, 86, 64, 8, dark);
+                    pixelRect(context, x + 12, 150, 18, 23, '#8dc3cb');
+                    pixelRect(context, x + 68, 150, 18, 23, '#8dc3cb');
+                    pixelRect(context, x + 42, 162, 16, 34, dark);
+                    pixelRect(context, x + 5, 194, 92, 5, shadow);
+                } else if (type === 'museum') {
+                    pixelRect(context, x, 128, 118, 68, wall);
+                    pixelRect(context, x + 59, 128, 59, 68, '#e3a960');
+                    pixelRect(context, x - 7, 121, 132, 9, dark);
+                    for (var column = 0; column < 5; column += 1) {
+                        pixelRect(context, x + 12 + column * 22, 135, 9, 61, '#fff4d1');
+                    }
+                    pixelRect(context, x + 10, 104, 98, 18, '#e4a65e');
+                    pixelRect(context, x + 4, 99, 110, 7, dark);
+                    pixelRect(context, x + 44, 108, 30, 7, '#f6ca62');
+                } else {
+                    pixelRect(context, x + 9, 124, 96, 72, wall);
+                    pixelRect(context, x + 58, 124, 47, 72, '#c97b65');
+                    pixelRect(context, x, 116, 114, 10, dark);
+                    pixelRect(context, x + 27, 91, 60, 28, '#8db9c5');
+                    pixelRect(context, x + 21, 86, 72, 8, dark);
+                    pixelRect(context, x + 45, 104, 24, 14, '#f6ca62');
+                    pixelRect(context, x + 46, 158, 23, 38, dark);
+                    pixelRect(context, x + 16, 146, 17, 15, '#f5dfaa');
+                }
+            }
+
+            function drawTree(context, x, y, size) {
+                var trunk = '#8b5f4a';
+                var leaf = '#3f8a70';
+                var light = '#6eaa78';
+                pixelRect(context, x - 4 * size, y + 22 * size, 8 * size, 34 * size, trunk);
+                pixelRect(context, x - 15 * size, y + 10 * size, 30 * size, 25 * size, leaf);
+                pixelRect(context, x - 10 * size, y, 20 * size, 24 * size, leaf);
+                pixelRect(context, x - 5 * size, y - 7 * size, 10 * size, 14 * size, light);
+                pixelRect(context, x - 21 * size, y + 20 * size, 13 * size, 10 * size, light);
+                pixelRect(context, x + 8 * size, y + 13 * size, 14 * size, 11 * size, '#2f7768');
+            }
+
+            function drawCloud(context, x, y, scale) {
+                var cloud = '#fff4d1';
+                pixelRect(context, x, y + 8 * scale, 55 * scale, 10 * scale, cloud);
+                pixelRect(context, x + 9 * scale, y, 22 * scale, 16 * scale, cloud);
+                pixelRect(context, x + 29 * scale, y + 4 * scale, 20 * scale, 14 * scale, cloud);
+            }
+
+            function drawWorld(context, viewportStart, viewportWidth, isPreview, frameView) {
+                var scale = context.canvas.width / viewportWidth;
+                var offset = -viewportStart * scale;
+                // The full scene stays fixed on the right. Only the lens preview
+                // is cropped vertically, so zooming cannot uncover the canvas.
+                var verticalStart = isPreview && frameView ? frameView.top : 0;
+                context.save();
+                context.imageSmoothingEnabled = false;
+                context.clearRect(0, 0, context.canvas.width, context.canvas.height);
+                context.translate(offset, -verticalStart * scale);
+                context.scale(scale, scale);
+                pixelRect(context, viewportStart, 0, viewportWidth, 42, '#8cc9e3');
+                pixelRect(context, viewportStart, 42, viewportWidth, 52, '#c5e5e8');
+                pixelRect(context, viewportStart, 94, viewportWidth, 48, '#48aabd');
+                pixelRect(context, viewportStart, 142, viewportWidth, worldHeight - 142, '#f3d28d');
+                pixelRect(context, viewportStart, 198, viewportWidth, worldHeight - 198, '#e7b978');
+                drawCloud(context, 88, 22, 1);
+                drawCloud(context, 320, 47, .7);
+                pixelRect(context, 36, 34, 30, 30, '#f5c95f');
+                pixelRect(context, 45, 27, 12, 44, '#f5c95f');
+                drawTree(context, 155, 82, 1.2);
+                drawTree(context, 286, 93, .9);
+                for (var wave = 0; wave < 8; wave += 1) {
+                    pixelRect(context, viewportStart + wave * 96 + 14, 112 + (wave % 2) * 12, 38, 3, '#a5d7d4');
+                    pixelRect(context, viewportStart + wave * 96 + 35, 133 + (wave % 2) * 7, 20, 3, '#d6eff0');
+                }
+                pixelRect(context, 337, 101, 76, 14, '#478c85');
+                pixelRect(context, 354, 91, 40, 10, '#5ca092');
+                pixelRect(context, 349, 115, 50, 5, '#347d7e');
+                pixelRect(context, 340, 89, 34, 7, '#5ca092');
+                pixelRect(context, 387, 91, 26, 6, '#5ca092');
+                pixelRect(context, 263, 119, 47, 4, '#795b53');
+                pixelRect(context, 280, 101, 3, 18, '#795b53');
+                pixelRect(context, 284, 104, 12, 12, '#fff4d1');
+                pixelRect(context, 284, 106, 3, 8, '#db8167');
+                pixelRect(context, viewportStart, 190, viewportWidth, 5, '#db986d');
+                pixelRect(context, 136, 169, 4, 40, '#8b5f4a');
+                pixelRect(context, 115, 165, 46, 5, '#db8167');
+                pixelRect(context, 120, 160, 36, 5, '#db8167');
+                pixelRect(context, 127, 155, 22, 5, '#db8167');
+                pixelRect(context, 107, 207, 62, 5, '#8b5f4a');
+                pixelRect(context, 113, 212, 5, 14, '#8b5f4a');
+                pixelRect(context, 157, 212, 5, 14, '#8b5f4a');
+                pixelRect(context, 72, 201, 120, 6, '#b97861');
+                for (var board = 0; board < 6; board += 1) {
+                    pixelRect(context, 72 + board * 20, 201, 3, 24, '#8f5f53');
+                }
+                pixelRect(context, 213, 210, 11, 4, '#477f63');
+                pixelRect(context, 218, 204, 4, 8, '#477f63');
+                pixelRect(context, 375, 232, 16, 5, '#5c9369');
+                pixelRect(context, 381, 224, 5, 13, '#5c9369');
+                pixelRect(context, 115, 258, 25, 5, '#d29569');
+                pixelRect(context, 122, 249, 5, 12, '#d29569');
+                for (var grain = 0; grain < 18; grain += 1) {
+                    var grainX = (grain * 73 + 31) % worldWidth;
+                    var grainY = 235 + (grain * 37) % 132;
+                    pixelRect(context, grainX, grainY, 4 + (grain % 3) * 2, 2, grain % 2 ? '#d7ae70' : '#f6dfaa');
+                }
+                for (var flower = 0; flower < 6; flower += 1) {
+                    var flowerX = 34 + flower * 88;
+                    pixelRect(context, flowerX, 290 + flower % 2 * 22, 3, 13, '#548b62');
+                    pixelRect(context, flowerX - 4, 287 + flower % 2 * 22, 5, 5, flower % 2 ? '#d98d68' : '#f5c95f');
+                    pixelRect(context, flowerX + 3, 291 + flower % 2 * 22, 5, 5, '#f5f0d2');
+                }
+                drawBuilding(context, 438, buildingType);
+                if (!isPreview) {
+                    if (frameView) {
+                        context.globalAlpha = .78;
+                        context.fillStyle = '#fff8da';
+                        var corner = 18;
+                        var left = Math.round(frameView.start);
+                        var right = Math.round(frameView.start + frameView.width - 3);
+                        var top = Math.round(frameView.top);
+                        var bottom = Math.round(frameView.top + frameView.height - 3);
+                        context.fillRect(left, top, corner, 3);
+                        context.fillRect(left, top, 3, corner);
+                        context.fillRect(right - corner, top, corner, 3);
+                        context.fillRect(right, top, 3, corner);
+                        context.fillRect(left, bottom, corner, 3);
+                        context.fillRect(left, bottom - corner, 3, corner);
+                        context.fillRect(right - corner, bottom, corner, 3);
+                        context.fillRect(right, bottom - corner, 3, corner);
+                        context.globalAlpha = 1;
+                    }
+                }
+                context.restore();
+            }
+
+            function viewport() {
+                var aspect = previewCanvas.width / previewCanvas.height;
+                var maxWidth = Math.min(worldWidth, worldHeight * aspect);
+                var width = Math.max(150, Math.min(maxWidth, maxWidth * 24 / cameraState.focal));
+                var height = width / aspect;
+                var left = Math.max(0, Math.min(worldWidth - width, cameraState.cameraX - width * .24));
+                var top = Math.max(0, Math.min(worldHeight - height, 150 - height * .42));
+                return { start: left, width: width, top: top, height: height };
+            }
+
+            function renderScene() {
+                cameraState.position = Number(positionInput.value);
+                cameraState.focal = Number(zoomInput.value);
+                cameraState.cameraX = 72 + (cameraState.position / 100) * 500;
+                if (positionValue) positionValue.value = cameraState.position;
+                if (zoomValue) zoomValue.value = cameraState.focal + 'mm';
+                drawWorld(sceneContext, 0, worldWidth, false, viewport());
+            }
+
+            function capturePhoto() {
+                var view = viewport();
+                drawWorld(previewContext, view.start, view.width, true, view);
+                if (cameraStamp) cameraStamp.textContent = cameraState.focal + 'MM / ' + buildingType.toUpperCase();
+                if (cameraStatus) cameraStatus.textContent = 'Captured from the camera view. Adjust the frame and shoot again.';
+                if (gameRoot) {
+                    gameRoot.classList.remove('is-flashing');
+                    void gameRoot.offsetWidth;
+                    gameRoot.classList.add('is-flashing');
+                    window.setTimeout(function() { gameRoot.classList.remove('is-flashing'); }, 180);
+                }
+            }
+
+            positionInput.addEventListener('input', renderScene);
+            zoomInput.addEventListener('input', renderScene);
+            if (shutterButton) shutterButton.addEventListener('click', capturePhoto);
+            if (buildingButton) buildingButton.addEventListener('click', function() {
+                var next = buildingTypes.indexOf(buildingType);
+                buildingType = buildingTypes[(next + 1 + Math.floor(Math.random() * (buildingTypes.length - 1))) % buildingTypes.length];
+                renderScene();
+                if (cameraStatus) cameraStatus.textContent = 'New building selected. Find a better frame.';
+            });
+            renderScene();
+            previewContext.clearRect(0, 0, previewCanvas.width, previewCanvas.height);
+        }
+
 
         var photoViewer = document.getElementById('photo-viewer');
         var photoViewerImage = photoViewer && photoViewer.querySelector('.photo-viewer-image');
@@ -502,9 +726,32 @@ jQuery(document).ready(function($) {
             });
         }
 
-        $('#nav-toggle').on('click', function (event) {
-            event.preventDefault();
-            $('#main-nav').toggleClass("open");
+        var responsiveNavigation = document.querySelector('.responsive-nav');
+        var navToggle = document.getElementById('nav-toggle');
+        var mobileNavPanel = document.getElementById('main-nav');
+
+        function setMobileMenuOpen(open) {
+            if (!responsiveNavigation || !navToggle || !mobileNavPanel) {
+                return;
+            }
+            responsiveNavigation.classList.toggle('menu-open', open);
+            navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            navToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+            mobileNavPanel.setAttribute('aria-hidden', open ? 'false' : 'true');
+        }
+
+        if (navToggle) {
+            navToggle.addEventListener('click', function(event) {
+                event.preventDefault();
+                setMobileMenuOpen(!responsiveNavigation.classList.contains('menu-open'));
+            });
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape' && responsiveNavigation && responsiveNavigation.classList.contains('menu-open')) {
+                setMobileMenuOpen(false);
+                navToggle.focus();
+            }
         });
 
 
@@ -542,7 +789,7 @@ jQuery(document).ready(function($) {
 
             event.preventDefault();
             smoothScroll($(target));
-            $('#main-nav').removeClass('open in');
+            setMobileMenuOpen(false);
 
             if (window.history && window.history.replaceState) {
                 window.history.replaceState(null, '', this.hash);
