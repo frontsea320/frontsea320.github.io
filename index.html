@@ -21,7 +21,13 @@ https://templatemo.com/tm-518-sentra
         <link rel="stylesheet" href="css/fontAwesome.css">
         <link rel="stylesheet" href="css/light-box.css">
         <link rel="stylesheet" href="css/owl-carousel.css">
-        <link rel="stylesheet" href="css/templatemo-style.css?v=20261212-mobile-nav-redesign">
+        <link rel="stylesheet" href="css/templatemo-style.css?v=20261225-camera">
+        <link rel="stylesheet" href="css/coast.css?v=5">
+        <link rel="stylesheet" href="css/camera.css?v=1">
+        <script defer src="js/frame-scene.js?v=1"></script>
+        <script defer src="js/frame-camera.js?v=1"></script>
+        <script defer src="js/coast.js?v=2"></script>
+        <link rel="icon" type="image/png" href="img/pixel-wave.png">
 
         <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700,800" rel="stylesheet">
 
@@ -29,18 +35,17 @@ https://templatemo.com/tm-518-sentra
     </head>
 
 <body>
-
-
-
-        <header class="nav-down responsive-nav hidden-lg hidden-md">
-            <a class="mobile-nav-brand" href="#top"><i class="fa fa-sun-o" aria-hidden="true"></i><span>frontsea<em>_</em></span></a>
+        <canvas id="coast-scene" aria-hidden="true" hidden></canvas>
+        <dialog id="sea-view" aria-label="Three seconds by the sea. Tap or press Escape to return."></dialog>
+        <header class="responsive-nav">
+            <a class="mobile-nav-brand" href="#top"><img src="img/pixel-wave.png" width="36" height="36" alt=""><span>frontsea<em>_</em></span></a>
             <button type="button" id="nav-toggle" class="navbar-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Open navigation">
                 <span class="sr-only">Toggle navigation</span>
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
             </button>
-            <div id="main-nav" class="mobile-nav-panel" aria-hidden="true">
+            <div id="main-nav" class="mobile-nav-panel">
                 <p class="mobile-nav-eyebrow"><i class="fa fa-compass" aria-hidden="true"></i> SAIL THROUGH THE SITE</p>
                 <nav>
                     <ul class="nav navbar-nav">
@@ -53,50 +58,10 @@ https://templatemo.com/tm-518-sentra
                 </nav>
                 <p class="mobile-nav-footer">Follow the tide to wherever you like.</p>
             </div>
+            <button id="coast-toggle" type="button" aria-label="Pause background animation" hidden></button>
         </header>
 
-        <div class="sidebar-navigation hidde-sm hidden-xs">
-            <div class="logo">
-                <i class="fa fa-sun-o logo-sun" aria-hidden="true"></i>
-                <a href="#top">front<em>sea_</em></a>
-                <svg class="logo-waves" viewBox="0 0 100 16" aria-hidden="true" focusable="false"><path d="M2 5 Q14 -2 26 5 T50 5 T74 5 T98 5 M2 13 Q14 6 26 13 T50 13 T74 13 T98 13"/></svg>
-            </div>
-            <nav>
-                <ul>
-                    <li>
-                        <a href="#top">
-                            <span class="rect"></span>
-                            <span class="circle"></span>
-                            Home
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#projects">
-                            <span class="rect"></span>
-                            <span class="circle"></span>
-                            Projects
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#video">
-                            <span class="rect"></span>
-                            <span class="circle"></span>
-                            Photos
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#contact">
-                            <span class="rect"></span>
-                            <span class="circle"></span>
-                            Contact
-                        </a>
-                    </li>
-                </ul>
-            </nav>
-            <p class="sidebar-lyric"><i>流水像清的没带半颗沙</i></p>
-        </div>
-
-        <div class="page-content">
+        <main class="page-content">
             <section id="top" class="content-section home-dashboard">
                 <div class="home-dashboard-inner">
                     <div class="home-dashboard-heading">
@@ -136,6 +101,9 @@ https://templatemo.com/tm-518-sentra
                                     <li><button type="button" data-wechat-open aria-haspopup="dialog" aria-controls="wechat-dialog" aria-label="Show WeChat ID"><i class="fa fa-wechat" aria-hidden="true"></i></button></li>
                                     <li><a href="https://www.xiaohongshu.com/user/profile/5f33df7300000000010086c9" aria-label="REDnote"><i class="fa fa-book" aria-hidden="true"></i></a></li>
                                 </ul>
+                                <button type="button" class="sea-view-button" aria-controls="sea-view" aria-haspopup="dialog" hidden>
+                                    Sea view <span>3s</span>
+                                </button>
                             </div>
                             <div class="home-profile-actions" aria-label="Contact and social links">
                                 <button type="button" data-email-open aria-haspopup="dialog" aria-controls="email-dialog"><i class="fa fa-envelope-o" aria-hidden="true"></i>Email</button>
@@ -170,40 +138,55 @@ https://templatemo.com/tm-518-sentra
                         </a>
                     </div>
 
+                    <section class="home-news" aria-labelledby="news-title">
+                        <h2 id="news-title"><img src="img/pixel-mail.png" width="28" height="28" alt="">News</h2>
+                        <ul class="scroll-list" tabindex="0" aria-labelledby="news-title">
+                            <!-- Add the newest announcement first. -->
+                            <li><span><time datetime="2026-12-26">2026.12</time></span><div>Our new preprint <a href="https://arxiv.org/abs/2612.39806">CellScientist</a> is now on arXiv.</div></li>
+                            <li><span><time datetime="2026-09">2026.09</time></span><div>Our paper <strong>MemTailor</strong> was accepted at <strong>NeurIPS 2026</strong>.</div></li>
+                            <li><span><time datetime="2025-11">2025.11</time></span><div>I’m a co-first author of <strong>WRitEer</strong>, accepted at <strong>AAAI 2026</strong>.</div></li>
+                        </ul>
+                    </section>
+
                     <section class="pixel-photo-game" data-pixel-game aria-labelledby="photo-game-title">
-                        <div class="pixel-preview-panel">
-                            <p class="pixel-game-label"><i class="fa fa-camera-retro" aria-hidden="true"></i> PIXEL PHOTO LAB</p>
-                            <h2 id="photo-game-title">Frame the day</h2>
-                            <div class="pixel-preview-frame">
-                                <canvas class="pixel-preview-canvas" data-photo-preview width="300" height="180" aria-label="Captured view through the camera lens"></canvas>
-                                <span class="pixel-preview-stamp" data-photo-stamp>NO CAPTURE</span>
-                            </div>
-                                <p class="pixel-game-status" data-camera-status role="status" aria-live="polite">The preview shows the camera's view. Move, frame, and shoot.</p>
+                        <div class="camera-title">
+                            <h2 id="photo-game-title"><img src="img/pixel-camera.png" width="32" height="32" alt="">Frame the day</h2>
+                            <button type="button" class="camera-icon" data-building-random title="Change building" aria-label="Change building"><i class="fa fa-random" aria-hidden="true"></i></button>
+                            <button type="button" data-weather title="Change weather" aria-label="Weather: Clear. Change weather"><i class="fa fa-sun-o" aria-hidden="true"></i><span>Clear</span></button>
+                            <button type="button" data-open-journal aria-haspopup="dialog" aria-controls="camera-album"><i class="fa fa-book" aria-hidden="true"></i><span>Journal</span> <b data-progress>0/12</b></button>
                         </div>
-                        <div class="pixel-camera-panel">
-                            <div class="pixel-stage-frame">
-                                <canvas class="pixel-scene-canvas" data-photo-scene width="640" height="384" aria-label="Pixel beach scene with a photographer and viewfinder frame"></canvas>
-                            </div>
-                            <div class="pixel-controls">
-                                <label class="pixel-control"><span><i class="fa fa-arrows-h" aria-hidden="true"></i> Position</span><input type="range" data-camera-position min="0" max="100" value="42"><output data-position-value>42</output></label>
-                                <label class="pixel-control"><span><i class="fa fa-search-plus" aria-hidden="true"></i> Focal length</span><input type="range" data-camera-zoom min="24" max="85" value="50"><output data-zoom-value>50mm</output></label>
-                            </div>
-                            <div class="pixel-game-actions">
-                                <button type="button" class="pixel-shutter" data-camera-shutter><i class="fa fa-camera" aria-hidden="true"></i> Take photo</button>
-                                <button type="button" class="pixel-building" data-building-random><i class="fa fa-random" aria-hidden="true"></i> Change building</button>
-                            </div>
+                        <div class="camera-stage">
+                            <canvas width="384" height="192" data-photo-scene tabindex="0" aria-label="Pixel coastline viewfinder. Use arrows to move, plus and minus to zoom and Space to shoot." aria-describedby="camera-help"></canvas>
                         </div>
+                        <div class="camera-controls">
+                            <label><span><i class="fa fa-clock-o" aria-hidden="true"></i> Time <output for="coast-time">17:30</output></span>
+                                <input type="range" id="coast-time" min="0" max="96" value="70" aria-label="Time of day">
+                            </label>
+                            <label><span><i class="fa fa-search-plus" aria-hidden="true"></i> Zoom <output for="coast-zoom">30 mm</output></span>
+                                <input type="range" id="coast-zoom" data-camera-zoom min="24" max="84" value="30" aria-label="Focal length">
+                            </label>
+                            <label class="camera-film"><span class="sr-only">Film</span>
+                                <select data-film aria-label="Film">
+                                    <option value="natural">Natural</option>
+                                    <option value="breeze">Sea Breeze</option>
+                                    <option value="amber">Vintage</option>
+                                    <option value="mono">B&amp;W</option>
+                                </select>
+                            </label>
+                            <button type="button" class="pixel-shutter" data-camera-shutter><i class="fa fa-camera" aria-hidden="true"></i> Take photo</button>
+                        </div>
+                        <p id="camera-help" role="status" aria-live="polite" data-camera-status>Drag to frame · Scroll to zoom · Space to shoot</p>
                     </section>
 
                 </div>
             </section>
             <section id="projects" class="content-section publications-section">
                 <div class="section-heading">
-                    <h1>Publications</h1>
+                    <h1 id="publications-title">Publications</h1>
                 </div>
                 <div class="section-content">
                     <p class="publication-note">✉ Corresponding author</p>
-                    <div class="publication-list">
+                    <div class="publication-list scroll-list" tabindex="0" role="region" aria-labelledby="publications-title">
                         <article class="publication-row">
                             <div class="publication-thumb"><img src="img/memtailor-overview.jpg" alt="MemTailor framework overview showing shared backbone, expert heads, hierarchical memory, and test-time fusion"></div>
                             <div class="publication-info">
@@ -222,16 +205,16 @@ https://templatemo.com/tm-518-sentra
                         </article>
                     </div>
 
-                    <h2 class="publication-group-heading">Preprints</h2>
-                    <div class="publication-list">
+                    <h2 id="preprints-title" class="publication-group-heading">Preprints</h2>
+                    <div class="publication-list scroll-list" tabindex="0" role="region" aria-labelledby="preprints-title">
                         <article class="publication-row">
-                            <div class="publication-thumb">
-                                <img src="img/kdd27_lhs_overview.jpg" alt="Method overview of Long-Tail Horizon Shift in diffusion language model reasoning">
-                            </div>
+                            <a class="publication-thumb" href="img/cellscientist-overview.png" target="_blank" rel="noopener" aria-label="View the full CellScientist method diagram in a new tab">
+                                <img src="img/cellscientist-overview.png" alt="CellScientist method overview" loading="lazy">
+                            </a>
                             <div class="publication-info">
-                                <h2 class="publication-title">Delayed but Bounded: Long-Tail Reasoning Horizons in Diffusion Language Models</h2>
-                                <p class="publication-venue">Preprint</p>
-                                <p class="publication-authors"><strong>Yuyang Sun</strong><sup class="corresponding-author" title="Corresponding author" aria-label="Corresponding author">✉</sup>, Pingxing Wang, Jiachang Zhan</p>
+                                <h2 class="publication-title"><a href="https://arxiv.org/abs/2612.39806">CellScientist: Grounding Autonomous Scientific Discovery in Biological Knowledge and Data</a></h2>
+                                <p class="publication-venue">Preprint · <a href="https://arxiv.org/abs/2612.39806">arXiv:2612.39806</a></p>
+                                <p class="publication-authors"><strong>Yuyang Sun</strong>, Tianjie Ju<sup class="corresponding-author" title="Corresponding author" aria-label="Corresponding author">✉</sup>, Xiaotian Wang, Hao Fei</p>
                             </div>
                         </article>
                         <article class="publication-row">
@@ -267,10 +250,7 @@ https://templatemo.com/tm-518-sentra
                 <div class="section-heading">
                     <h1>Photo Journal</h1>
                     <p><i>绚烂如电、虚幻如雾，哀愁或仰慕。</i></p>
-                    <svg class="coast-doodle" viewBox="0 0 120 78" aria-hidden="true" focusable="false">
-                        <g class="doodle-sun"><circle cx="83" cy="25" r="12"/><path d="M83 3v5m0 34v5M61 25h5m34 0h5M67 9l4 4m24 24 4 4M67 41l4-4M95 13l4-4"/></g>
-                        <path class="doodle-sea" d="M5 57q14-10 28 0t28 0t28 0t28 0M5 70q14-10 28 0t28 0t28 0t28 0"/>
-                    </svg>
+                    <img class="journal-camera" src="img/pixel-camera.png" width="54" height="54" alt="">
                 </div>
                 <div class="photo-album">
                     <div class="photo-album-header">
@@ -780,7 +760,7 @@ https://templatemo.com/tm-518-sentra
                            3. Click "Share" and choose "Embed map" tab
                            4. Copy only URL and paste it within the src="" field below
                     -->
-                    <iframe src="https://www.google.com/maps?q=University%20of%20Science%20and%20Technology%20of%20China%2C%20Hefei%2C%20Anhui%2C%20China&output=embed" width="100%" height="400px" frameborder="0" style="border:0" allowfullscreen></iframe>
+                    <iframe title="USTC campus map" loading="lazy" src="https://www.google.com/maps?q=University%20of%20Science%20and%20Technology%20of%20China%2C%20Hefei%2C%20Anhui%2C%20China&output=embed" width="100%" height="400px" frameborder="0" style="border:0" allowfullscreen></iframe>
                 </div>
                 <div id="contact-content">
                     <div class="section-heading">
@@ -819,7 +799,28 @@ https://templatemo.com/tm-518-sentra
                     </div>
                 </div>
             </section>
+            <footer class="shore-lyric" lang="zh"><i>流水像清的没带半颗沙</i></footer>
+        </main>
+
+    <dialog id="camera-album" aria-labelledby="camera-album-title">
+        <div class="camera-title">
+            <h2 id="camera-album-title">Field journal</h2>
+            <button type="button" class="camera-icon" data-close-camera aria-label="Close"><i class="fa fa-times" aria-hidden="true"></i></button>
         </div>
+        <div data-journal hidden>
+            <div class="camera-reel"></div>
+            <div class="camera-collection"></div>
+            <p data-storage-note></p>
+        </div>
+        <div data-postcard hidden>
+            <canvas width="1280" height="880" aria-label="Your pixel postcard"></canvas>
+            <p data-discoveries role="status"></p>
+            <div class="camera-actions">
+                <button type="button" data-open-journal><i class="fa fa-book" aria-hidden="true"></i> Journal</button>
+                <a class="pixel-shutter" data-download download><i class="fa fa-download" aria-hidden="true"></i> Save PNG</a>
+            </div>
+        </div>
+    </dialog>
 
     <dialog id="wechat-dialog" class="wechat-dialog" aria-labelledby="wechat-title" aria-describedby="wechat-description">
         <button type="button" class="wechat-dialog-close" data-wechat-close aria-label="Close WeChat dialog"><i class="fa fa-times" aria-hidden="true"></i></button>
@@ -864,50 +865,7 @@ https://templatemo.com/tm-518-sentra
     <script src="js/vendor/bootstrap.min.js"></script>
 
     <script src="js/plugins.js"></script>
-    <script src="js/main.js?v=20261212-mobile-nav-redesign"></script>
-
-    <script>
-        // Hide Header on on scroll down
-        var didScroll;
-        var lastScrollTop = 0;
-        var delta = 5;
-        var navbarHeight = $('header').outerHeight();
-
-        $(window).scroll(function(event){
-            didScroll = true;
-        });
-
-        setInterval(function() {
-            if (didScroll) {
-                hasScrolled();
-                didScroll = false;
-            }
-        }, 250);
-
-        function hasScrolled() {
-            var st = $(this).scrollTop();
-
-            // Make sure they scroll more than delta
-            if(Math.abs(lastScrollTop - st) <= delta)
-                return;
-
-            // If they scrolled down and are past the navbar, add class .nav-up.
-            // This is necessary so you never see what is "behind" the navbar.
-            if (st > lastScrollTop && st > navbarHeight){
-                // Scroll Down
-                $('header').removeClass('nav-down').addClass('nav-up');
-            } else {
-                // Scroll Up
-                if(st + $(window).height() < $(document).height()) {
-                    $('header').removeClass('nav-up').addClass('nav-down');
-                }
-            }
-
-            lastScrollTop = st;
-        }
-    </script>
-
-    <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js" type="text/javascript"></script>
+    <script src="js/main.js?v=coast-2"></script>
 
 </body>
 </html>

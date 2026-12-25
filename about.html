@@ -11,13 +11,18 @@
         <link rel="stylesheet" href="css/bootstrap-theme.min.css">
         <link rel="stylesheet" href="css/fontAwesome.css">
         <link rel="stylesheet" href="css/templatemo-style.css?v=20261212-mobile-nav-redesign">
+        <link rel="stylesheet" href="css/coast.css?v=2">
+        <script defer src="js/coast.js?v=1"></script>
+        <link rel="icon" type="image/png" href="img/pixel-wave.png">
         <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700,800" rel="stylesheet">
     </head>
 
     <body class="about-detail-page">
+        <canvas id="coast-scene" aria-hidden="true" hidden></canvas>
         <main class="about-detail-shell">
             <nav class="about-detail-nav">
                 <a href="index.html#top">Back to Home</a>
+                <button id="coast-toggle" type="button" aria-label="Pause background animation" hidden></button>
             </nav>
 
             <section class="about-detail-hero">

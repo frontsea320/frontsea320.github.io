@@ -1,0 +1,200 @@
+/* Frame the day */
+.pixel-photo-game, #camera-album {
+  color: var(--ink);
+  background: var(--paper);
+  text-align: left;
+}
+.camera-title, .camera-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.camera-title { margin-bottom: 14px; }
+.camera-title h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 auto 0 0;
+  font: 34px/1 var(--pixel);
+}
+:where(.pixel-photo-game, #camera-album) :is(button, select, a) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 4px 10px;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  box-shadow: 2px 2px var(--ink);
+  color: var(--ink);
+  background: var(--foam);
+  font: 600 13px/1.3 'Open Sans', sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+.camera-title .camera-icon { width: 34px; padding: 0; }
+.camera-title b { color: var(--sea-deep); font-variant-numeric: tabular-nums; }
+.camera-stage {
+  position: relative;
+  border: 3px solid var(--ink);
+  background: var(--ink);
+}
+.camera-stage canvas, [data-postcard] canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+.camera-stage canvas {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.camera-stage canvas:active { cursor: grabbing; }
+.camera-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto auto;
+  align-items: center;
+  gap: 24px;
+  margin-top: 16px;
+}
+.camera-controls label {
+  margin: 0;
+  min-width: 0;
+  font-size: 12px;
+}
+.camera-controls label > span:not(.sr-only) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.camera-controls output {
+  margin-left: auto;
+  padding: 0;
+  font: 600 12px/1.4 'Open Sans', sans-serif;
+  color: var(--sea-deep);
+  font-variant-numeric: tabular-nums;
+}
+.camera-controls input[type=range] {
+  accent-color: var(--sea);
+  width: 100%;
+  height: 20px;
+  margin: 2px 0 0;
+  cursor: pointer;
+}
+.camera-controls select { height: 40px; width: 100%; }
+.pixel-photo-game .pixel-shutter, #camera-album .pixel-shutter {
+  background: var(--sun);
+  min-height: 40px;
+  padding-inline: 19px;
+  font: 22px/1 var(--pixel);
+}
+:is(.pixel-photo-game, #camera-album) :is(button, a, select):hover { background: var(--sand); }
+:is(.pixel-photo-game, #camera-album) :focus-visible { outline: 3px solid var(--sea); outline-offset: 3px; }
+:is(.pixel-photo-game, #camera-album) :is(button, a):active { transform: translate(2px,2px); box-shadow: none; }
+#camera-help, #camera-album p {
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 12px 0 0;
+}
+#camera-help { min-height: 1.5em; text-align: center; }
+#camera-help.is-event { font-weight: 700; color: var(--sea-deep); }
+#camera-album {
+  position: fixed;
+  inset: 0;
+  width: min(720px, 94vw);
+  max-width: 94vw;
+  max-height: 92vh;
+  max-height: 92dvh;
+  margin: auto;
+  padding: 21px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 3px solid var(--ink);
+  box-shadow: var(--panel-shadow);
+}
+#camera-album::backdrop { background: rgba(9,31,55,.73); }
+html:has(#camera-album[open]) { overflow: hidden; scrollbar-gutter: stable; }
+[data-postcard] canvas {
+  border: 1px solid var(--line);
+  max-height: 60dvh;
+  width: auto;
+  max-width: 100%;
+  margin: auto;
+  image-rendering: auto;
+}
+.camera-actions { justify-content: space-between; margin-top: 14px; }
+.camera-reel, .camera-collection {
+  display: grid;
+  gap: 10px;
+}
+.camera-reel { grid-template-columns: repeat(6, 1fr); }
+.camera-reel:not(:empty) { padding-bottom: 14px; margin-bottom: 14px; border-bottom: 2px dashed var(--line); }
+.camera-collection { grid-template-columns: repeat(4, 1fr); }
+#camera-album .camera-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+  padding: 0;
+  box-shadow: none;
+  border: 1px solid var(--sea-soft);
+  background: var(--foam);
+}
+#camera-album button.camera-tile:hover { border-color: var(--ink); }
+.camera-tile img, .camera-tile > i {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+.camera-tile > i {
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+  color: #678aa0;
+}
+.camera-tile span {
+  display: block;
+  width: 100%;
+  padding: 4px 2px;
+  text-align: center;
+  background: var(--paper);
+  font-size: 12px;
+  font-weight: 600;
+}
+#camera-album .camera-tile[data-secret] { background: var(--sand); border-color: #daaa55; }
+#camera-album .camera-tile[data-secret] i { color: #8e5725; }
+@media (max-width: 850px) {
+  .camera-controls { gap: 14px; }
+  .camera-title { gap: 7px; }
+  .camera-title h2 { font-size: 28px; }
+}
+@media (max-width: 720px) {
+  .camera-controls { grid-template-columns: 1fr 1fr; gap: 9px 18px; margin-top: 10px; }
+  .camera-controls select { font-size: 16px; }
+  .camera-title button span { display: none; }
+  .camera-title h2 img { display: none; }
+  .camera-controls .pixel-shutter, #camera-album .pixel-shutter { padding-inline: 6px; font-size: 19px; }
+  .camera-collection { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .camera-reel { gap: 4px; }
+  #camera-album { padding: 12px; }
+  #camera-help, #camera-album p { font-size: 11px; }
+  .camera-tile span { font-size: 11px; }
+}
+@media (max-width: 480px) {
+  .camera-title h2 { font-size: clamp(21px, 6.3vw, 28px); }
+  .camera-title { margin-bottom: 10px; }
+  .camera-title button { padding: 4px; min-width: 30px; gap: 3px; font-size: 11px; }
+  .camera-title .camera-icon { width: 30px; }
+  .camera-stage { margin-inline: -6px; border-width: 2px; }
+  .camera-controls select { font-size: 14px; padding-inline: 4px; }
+  .camera-controls label, .camera-controls output { font-size: 11px; }
+}
+@media (max-width: 360px) {
+  .camera-title b { display: none; }
+  .camera-controls { gap: 8px; }
+  .camera-controls .pixel-shutter { font-size: 17px; }
+}
